@@ -103,6 +103,8 @@ final class Drive {
             work(Identity.getAuthorizationClient(activity).getAuthorizationResultFromIntent(i).getAccessToken());
         } catch (ApiException e) {
             fail(reason(e));
+        } catch (RuntimeException e) {
+            fail("Google Drive Wasn’t Connected");
         }
     }
 

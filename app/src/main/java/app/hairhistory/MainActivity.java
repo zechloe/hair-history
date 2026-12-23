@@ -124,12 +124,6 @@ public class MainActivity extends WebScreen {
     }
 
     @Override
-    public void onRequestPermissionsResult(int request, String[] names, int[] results) {
-        super.onRequestPermissionsResult(request, names, results);
-        run("window.onResume&&onResume()");
-    }
-
-    @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
         if (web == null) {

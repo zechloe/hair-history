@@ -48,6 +48,8 @@ def main_page():
     return Page(lambda u: u.endswith("index.html"))
 
 p = main_page()
+time.sleep(6)
+assert p.js("!!document.querySelector('#setup') && document.querySelector('#setup').offsetHeight > 300"), "no first-open screen"
 shot("1-first-open")
 print("permissions", p.js("NH.perms()"))
 p.js("shut()")
