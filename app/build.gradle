@@ -1,0 +1,40 @@
+plugins { id "com.android.application" }
+
+def keyFile = System.getenv("KEYSTORE_FILE")
+
+android {
+    namespace "app.hairhistory"
+    compileSdk 35
+    defaultConfig {
+        applicationId "app.hairhistory"
+        minSdk 29
+        targetSdk 35
+        versionName "1.0.0"
+        versionCode((System.getenv("BUILD_NUMBER") ?: "1").toInteger())
+    }
+    signingConfigs {
+        if (keyFile) release {
+            storeFile file(keyFile)
+            storeType "pkcs12"
+            storePassword System.getenv("KEYSTORE_PASSWORD")
+            keyAlias "hairhistory"
+            keyPassword System.getenv("KEYSTORE_PASSWORD")
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keyFile) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    dependenciesInfo { includeInApk false; includeInBundle false }
+    lint { checkReleaseBuilds false }
+}
+
+dependencies {
+    implementation "com.google.android.gms:play-services-auth:21.2.0"
+}

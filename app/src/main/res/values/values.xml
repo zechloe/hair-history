@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hair History</string>
+    <color name="back">#141118</color>
+    <color name="logo_back">#CFC8DA</color>
+    <style name="App" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/back</item>
+        <item name="android:colorBackground">#141118</item>
+        <item name="android:colorAccent">#A894F0</item>
+        <item name="android:statusBarColor">#141118</item>
+        <item name="android:navigationBarColor">#1E1A24</item>
+    </style>
+</resources>
