@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Hair History</string>
     <color name="back">#141118</color>
-    <color name="logo_back">#CFC8DA</color>
+    <color name="logo_back">#FFFFFF</color>
     <style name="App" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/back</item>
         <item name="android:colorBackground">#141118</item>
